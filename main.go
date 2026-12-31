@@ -27,9 +27,19 @@ func main() {
 		fmt.Fprintf(os.Stderr, "error: we don't support this %v\n", subCommand)
 		os.Exit(1)
 	}
+
+	cmd := exec.Command(executable, arguments...)
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	cmd.Stdin = os.Stdin
+
+	fmt.Fprintf(os.Stderr, "Running commannd...")
+
+	err := cmd.Run()
+
+	if err != nil {
+		fmt.Println(err)
+	}
+
 	
-	
-	fmt.Println(subCommand)
-	fmt.Println(executable)
-	fmt.Println(arguments)
  }
